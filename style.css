@@ -107,7 +107,6 @@ main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 24px 16
 .quest-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .quest h3 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
 .best { flex: none; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
-.quest-host { margin: 0; color: var(--accent); font-weight: 700; font-size: 14px; }
 .quest-desc { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
 .quest-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; color: var(--dim); font-size: 14px; font-weight: 600; }
 .quest-go {
@@ -137,7 +136,6 @@ main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 24px 16
 }
 .back:hover { color: var(--text); }
 .quiz-title { flex: 1; min-width: 0; font-weight: 800; font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.quiz-title span { color: var(--accent); font-weight: 700; }
 .counter { flex: none; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
 .progress { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-bottom: 20px; }
 .progress span { height: 6px; border-radius: 99px; background: var(--line2); transition: background .3s; }
@@ -179,7 +177,6 @@ main { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 24px 16
   content: ""; position: absolute; left: -7px; bottom: 26px; width: 16px; height: 16px; background: inherit;
   transform: rotate(45deg); border-radius: 3px;
 }
-.bubble-name { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 70%, #121826); margin-bottom: 2px; }
 .bubble-text { margin: 0; font-size: 15px; line-height: 1.45; font-weight: 600; }
 .bubble-text .rest { color: transparent; }
 

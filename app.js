@@ -104,7 +104,6 @@
         '<div class="quest-art">' + DECO[q] + '<div class="' + (CAST[q].length > 1 ? 'duo' : 'solo') + '" style="display:flex;align-items:flex-end">' + castHTML(q) + '</div></div>' +
         '<div class="quest-body">' +
           '<div class="quest-top"><h3>' + esc(t(q)) + '</h3>' + (b == null ? '' : '<span class="best">' + esc(t('best', { p: b })) + '</span>') + '</div>' +
-          '<p class="quest-host">' + esc(t(q + '_h')) + '</p>' +
           '<p class="quest-desc">' + esc(t(q + '_d')) + '</p>' +
           '<div class="quest-foot"><span>' + esc(t('nq')) + '</span><button type="button" class="quest-go" data-start="' + q + '">' + esc(t('start')) + ' →</button></div>' +
         '</div></article>';
@@ -122,14 +121,14 @@
       return '<span class="' + cls + '"></span>';
     }).join('');
     return '<div class="quiz-head"><button type="button" class="back" data-action="home">← ' + esc(t('back')) + '</button>' +
-      '<div class="quiz-title">' + esc(t(state.quest)) + ' <span>· ' + esc(t(state.quest + '_h')) + '</span></div>' +
+      '<div class="quiz-title">' + esc(t(state.quest)) + '</div>' +
       '<div class="counter">' + n + '</div></div><div class="progress" aria-hidden="true">' + segs + '</div>';
   }
 
   function stageHTML() {
     return '<aside class="stage" data-count="' + cast().length + '" data-speaker="0">' +
       '<div class="bubble" role="button" tabindex="0" aria-label="' + esc(t('skip')) + '" title="' + esc(t('skip')) + '">' +
-        '<div class="bubble-name"></div><p class="bubble-text" aria-hidden="true"><span class="typed"></span><span class="rest"></span></p></div>' +
+        '<p class="bubble-text" aria-hidden="true"><span class="typed"></span><span class="rest"></span></p></div>' +
       '<div class="cast">' + castHTML(state.quest) + '</div></aside>';
   }
 
@@ -251,7 +250,6 @@
         SQ.setPose(el, ln.pose || 'idle');
         SQ.setMood(el, ln.mood || 'happy');
         stage.setAttribute('data-speaker', ln.who);
-        app.querySelector('.bubble-name').textContent = loc(I18N.names[cast()[ln.who]]);
         if (!(await typeLine(el, lineText(ln), token))) return;
         if (k < lines.length - 1) { await sleep(700); if (token !== speechToken) return; }
       }
@@ -315,11 +313,12 @@
     }
   }
 
+  var ownPop = false; // popstate caused by our own history.back() arrives async — don't let it undo a quest started meanwhile
   function goHome(fromPop) {
     state.screen = 'home'; state.quest = null; state.dialogue = null;
     render();
     window.scrollTo(0, 0);
-    if (!fromPop && history.state && history.state.sq) history.back();
+    if (!fromPop && history.state && history.state.sq) { ownPop = true; history.back(); }
   }
 
   /* ---------- events ---------- */
@@ -354,7 +353,10 @@
     if (e.key === 'Enter' && e.target.tagName !== 'BUTTON' && state.answers[state.index] != null) next();
   });
 
-  window.addEventListener('popstate', function () { if (state.screen !== 'home') goHome(true); });
+  window.addEventListener('popstate', function () {
+    if (ownPop) { ownPop = false; return; }
+    if (state.screen !== 'home') goHome(true);
+  });
 
   // Home: characters wave when their card is hovered or focused
   function homeWave(e, on) {

@@ -1,7 +1,7 @@
 /* Sport Quest — layered SVG characters: blinking, lip-sync mouth, arm poses, moods.
    Each character is built from separate layers (long hair behind the body, torso, neck,
    head, face features, accessories, two-segment arms) so every part can move on its own.
-   Looks are drawn from the team's reference photos: Max, Lina, Mia, Ben. */
+   Looks are drawn from the team's reference photos. */
 (function () {
   'use strict';
 

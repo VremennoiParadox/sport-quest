@@ -1,6 +1,6 @@
 # Sport Quest
 
-Interactive educational quizzes about sport — **Gym** (with Ben), **Skating** (with Lina & Mia) and **Swimming** (with Max).
+Interactive educational quizzes about sport — **Gym**, **Skating** and **Swimming**, each hosted by animated characters.
 
 - 3 quizzes × 10 questions, score in %, explanation for every answer, retry
 - 5 languages: Русский, English, Português (Portugal), Español, Français — switchable at any moment, even mid-quiz (answers and progress are kept)
