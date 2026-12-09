@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sport Quest</title>
+  <meta name="description" content="Sport Quest — interactive quizzes about the gym, skating and swimming, with animated hosts, in 5 languages.">
+  <meta name="theme-color" content="#0a0e16">
+  <meta property="og:title" content="Sport Quest">
+  <meta property="og:description" content="Interactive sport quizzes: Gym, Skating, Swimming. RU · EN · PT · ES · FR">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" id="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#ff7a45"/><path d="M18 5 L9 18 h6 l-2 9 L23 13 h-6 z" fill="#0a0e16"/></svg>
+      <span>Sport Quest</span>
+    </a>
+    <nav class="langs" id="langs"></nav>
+  </header>
+  <main id="app"></main>
+  <footer class="foot" id="foot"></footer>
+  <div class="sr-only" aria-live="polite" id="live"></div>
+
+  <script src="data/gym.js"></script>
+  <script src="data/skating.js"></script>
+  <script src="data/swimming.js"></script>
+  <script src="i18n.js"></script>
+  <script src="characters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
